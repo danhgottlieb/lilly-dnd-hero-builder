@@ -134,7 +134,7 @@ window.STEPS = (function (D, E) {
     const all = E.validateAll(S); const errs = all[key];
     app.innerHTML = `<nav class="progress no-print" aria-label="Steps">${info.map((s, i) => `<button class="${i === step ? 'cur' : ''} ${!all[s[0]].length ? 'done' : ''}" data-nav="goto:${i}" ${i === step ? 'aria-current="step"' : ''}><span class="n">${!all[s[0]].length && i !== step ? '✓' : i + 1}</span>${s[1]}</button>`).join('')}</nav>
     <section class="parchment">
-      <div class="step-head"><h1>${info[step][1]}</h1><span class="spacer"></span><span class="small">Step ${step + 1} of ${info.length}: ${info[step][2]}</span></div>
+      <div class="step-head"><h1>${info[step][1]}</h1><span class="spacer"></span><span class="small">Step ${step + 1} of ${info.length}: ${info[step][2]}<br>${window.APP.saveOk ? '<span title="Saved in this browser on this device. Find it later under My Heroes.">💾 Saved on this device</span>' : '<span style="color:var(--red)">⚠️ Not saving in this browser: finish and print!</span>'}</span></div>
       ${(R[key] || (() => ''))(S)}
       <div class="todo ${errs.length ? '' : 'ok'}" aria-live="polite">${errs.length ? '<h3>📝 Still to do on this page</h3><ul>' + errs.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '<h3>✅ This page is done!</h3>'}</div>
     </section>

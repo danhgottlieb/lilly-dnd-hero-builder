@@ -161,10 +161,11 @@
   const itemList = (items) => items.length ? '<ul class="items">' + items.map(i => `<li>${i.q > 1 ? i.q + ' × ' : ''}${esc(i.n.startsWith('@') ? ({ '@tool': 'Your tool', '@instrument': 'A musical instrument', '@monktool': 'Your chosen tool or instrument', '@wgaming': 'A gaming set' }[i.n]) : i.n)}</li>`).join('') + '</ul>' : '';
   R.equipment = (S) => {
     const { cls, bg } = E.parts(S); if (!cls || !bg) return '<p>Pick a class and background first.</p>';
-    if (!S.equipCls) S.equipCls = 'A'; if (!S.equipBg) S.equipBg = 'A';
-    let out = H.guide('Pack your bag! Pick the gear your <b>class</b> and <b>background</b> give you. (No magic items: you might find some on the adventure!)', '🎒');
-    out += head('From your class (' + cls.name + ')') + `<div class="opts">${cls.equip.map(o => `<button class="opt ${S.equipCls === o.id ? 'sel' : ''}" data-set="equipCls" data-v="${o.id}" aria-pressed="${S.equipCls === o.id}"><b>Option ${o.id}${o.label ? ': ' + esc(o.label) : o.items.length ? ': Starter kit' : ': Just gold'}</b>${itemList(o.items)}<small>${o.gp} gold pieces${o.note ? '. ' + esc(o.note) : ''}${!o.items.length ? ' (buy gear with the DM later)' : ''}</small></button>`).join('')}</div>`;
-    out += head('From your background (' + bg.name + ')') + `<div class="opts"><button class="opt ${S.equipBg === 'A' ? 'sel' : ''}" data-set="equipBg" data-v="A"><b>Option A: Background kit</b>${itemList(bg.items)}<small>${bg.gp} gold pieces</small></button><button class="opt ${S.equipBg === 'B' ? 'sel' : ''}" data-set="equipBg" data-v="B"><b>Option B: Just gold</b><small>50 gold pieces</small></button></div>`;
+    if (!(cls.equip.find(o => o.id === S.equipCls) || {}).items?.length) S.equipCls = 'A'; S.equipBg = 'A';
+    let out = H.guide('Pack your bag! You get the starting gear from your <b>class</b> and your <b>background</b>. (Party rule: no magic items. You might find some on the adventure!)', '🎒');
+    const kits = cls.equip.filter(o => o.items.length);
+    out += head('From your class (' + cls.name + ')') + (kits.length > 1 ? '<p class="small">Your class gives you a choice of gear kits. Pick one:</p>' : '') + `<div class="opts">${kits.map(o => `<button class="opt ${S.equipCls === o.id ? 'sel' : ''}" data-set="equipCls" data-v="${o.id}" aria-pressed="${S.equipCls === o.id}"><b>${kits.length > 1 ? 'Kit ' + o.id + (o.label ? ': ' + esc(o.label) : '') : cls.name + ' starting gear'}</b>${itemList(o.items)}<small>Plus ${o.gp} gold pieces${o.note ? '. ' + esc(o.note) : ''}</small></button>`).join('')}</div>`;
+    out += head('From your background (' + bg.name + ')') + `<div class="opts"><div class="opt sel"><b>${esc(bg.name)} starting gear</b>${itemList(bg.items)}<small>Plus ${bg.gp} gold pieces</small></div></div>`;
     const o = cls.equip.find(x => x.id === S.equipCls) || cls.equip[0];
     out += '<div class="cols">';
     if (o.items.some(i => i.n === '@instrument')) { const mine = (S.toolPicks && S.toolPicks.cls) || []; const list = mine.filter(t => D.INSTRUMENTS.includes(t)); out += H.box('🎵 Which instrument do you carry?', H.one('equipTool', (list.length ? list : D.INSTRUMENTS).map(v => ({ v })), S)); }

@@ -318,6 +318,8 @@ window.E = (function (D) {
   V.equipment = (S) => {
     const e = [], { cls, bg } = parts(S); if (!cls || !bg) return ['Pick a class and background first'];
     const o = cls.equip.find(x => x.id === (S.equipCls || 'A'));
+    need(e, o && o.items.length, 'Pick one of your class\'s starting gear kits');
+    need(e, (S.equipBg || 'A') === 'A', 'Take your background\'s starting gear');
     if (o && o.items.some(i => i.n === '@instrument')) need(e, S.equipTool, 'Pick which instrument you carry');
     if ((S.equipBg || 'A') === 'A' && bg.items.some(i => i.n === '@wgaming')) need(e, S.wayGaming, 'Pick your gaming set');
     return e;

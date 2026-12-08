@@ -106,7 +106,7 @@ window.AUTO = (function (D, E) {
     const pre = E.preBoostScores(S); const o = order(S).filter(a => pre[a] < 20);
     if (pre[o[0]] <= 18) S.asi = { id: 'asi', mode: '2', a1: o[0] }; else S.asi = { id: 'asi', mode: '11', a1: o[0], a2: o[1] };
   };
-  A.equipment = (S) => { S.equipCls = S.equipCls || 'A'; S.equipBg = S.equipBg || 'A'; if (!S.equipTool) S.equipTool = (S.toolPicks && S.toolPicks.cls && S.toolPicks.cls[0]) || 'Lute'; if (!S.wayGaming) S.wayGaming = 'Dice'; };
+  A.equipment = (S) => { const c = P(S).cls; const o = c && c.equip.find(x => x.id === S.equipCls); if (!o || !o.items.length) S.equipCls = 'A'; S.equipBg = 'A'; if (!S.equipTool) S.equipTool = (S.toolPicks && S.toolPicks.cls && S.toolPicks.cls[0]) || 'Lute'; if (!S.wayGaming) S.wayGaming = 'Dice'; };
   A.details = (S) => { if (!(S.name || '').trim()) S.name = 'Hero'; if (!S.alignment) S.alignment = 'Neutral Good'; };
 
   function run(S, step) { if (A[step]) A[step](S); return S; }
