@@ -147,5 +147,7 @@ window.SHEET = (function (D, E) {
     root.querySelectorAll('[data-ddbtab]').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     root.querySelectorAll('.ddb-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === tab));
   });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.ddb details:not([open])').forEach(d => { d.open = true; d.dataset.autoOpen = '1'; }));
+  window.addEventListener('afterprint', () => document.querySelectorAll('.ddb details[data-auto-open]').forEach(d => { d.open = false; delete d.dataset.autoOpen; }));
   return { render };
 })(window.D, window.E);

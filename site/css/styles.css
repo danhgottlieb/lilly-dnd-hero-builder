@@ -205,10 +205,10 @@ ul.items { margin: 6px 0; padding-left: 20px; font-size: 15px; }
 .sheet .abils .stat .m { font-size: 14px; }
 .sheet .feat { margin: 4px 0; font-size: 15px; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
-@media (max-width: 760px) { .sheet .grid2 { grid-template-columns: 1fr; } .sheet .abils { grid-template-columns: repeat(3, 1fr); } }
+@media screen and (max-width: 760px) { .sheet .grid2 { grid-template-columns: 1fr; } .sheet .abils { grid-template-columns: repeat(3, 1fr); } }
 @media print { .sheet .grid2 { grid-template-columns: 1fr 1fr; } .sheet .abils { grid-template-columns: repeat(6, 1fr); } .stat .v { font-size: 20px; } }
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   body { font-size: 17px; }
   .home-hero { padding: 48px 34px 100px; }
   .journey-steps { grid-template-columns: repeat(2, 1fr); }
@@ -307,14 +307,14 @@ ul.items { margin: 6px 0; padding-left: 20px; font-size: 15px; }
 .ddb-feat { margin: 6px 0; font-size: 13px; }
 .ddb-coins { margin-top: 8px; display: flex; align-items: center; gap: 6px; }
 .coin.gp { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e9c46a; color: #6b4b00; font-size: 9px; font-weight: 800; border: 1px solid #b08a2e; }
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
   .ddb-top { grid-template-columns: repeat(6, 1fr); }
   .ddb-top .ddb-mid { grid-column: span 2; }
   .ddb-top .ddb-hp { grid-column: span 6; }
   .ddb-main { grid-template-columns: 1fr 1fr; }
   .ddb-wide { grid-column: 1 / -1; }
 }
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .ddb { padding: 8px; }
   .ddb-top { grid-template-columns: repeat(3, 1fr); row-gap: 16px; }
   .ddb-top .ddb-mid { grid-column: span 1; }
@@ -323,14 +323,43 @@ ul.items { margin: 6px 0; padding-left: 20px; font-size: 15px; }
   .ddb-combat { grid-template-columns: 1fr 1fr; }
   .ddb-combat .ddb-def { grid-column: span 2; }
 }
+@page { size: letter; margin: 0.4in; }
 @media print {
-  .ddb { box-shadow: none; padding: 0; font-size: 11px; max-width: none; }
+  .ddb { box-shadow: none; padding: 0; font-size: 10.5px; max-width: none; border-radius: 0; }
   .ddb-check { display: none; }
-  .ddb-top { grid-template-columns: repeat(6, 1fr) repeat(3, .9fr) 2fr; }
-  .ddb-main { grid-template-columns: 200px 230px 1fr; }
+  .ddb-head { padding: 6px 10px; }
+  .ddb-head img { width: 54px; height: 54px; }
+  .ddb-name { font-size: 20px; }
+  .ddb-big { font-size: 18px; }
+  .ddb-abil .ddb-big { font-size: 20px; }
+  .ddb-lbl { font-size: 7.5px; letter-spacing: .3px; }
+  .ddb-box { padding: 5px; }
+  .ddb-top { grid-template-columns: repeat(6, 1fr) repeat(3, .85fr) 1.9fr; gap: 5px; margin: 8px 0 4px; }
+  .ddb-abil { padding: 4px 2px 14px; }
+  .ddb-score { font-size: 11px; bottom: -8px; padding: 0 8px; }
+  .ddb-hpgrid .slash { font-size: 18px; }
+  .ddb-main { grid-template-columns: 1.05fr 1.15fr .8fr; gap: 6px; margin-top: 14px; }
+  .ddb-col { gap: 6px; }
+  .ddb-wide { display: contents; }
+  .ddb-combat { grid-column: 3; grid-row: 1; grid-template-columns: 1fr; gap: 6px; align-self: start; }
+  .ddb-ac { padding: 8px 4px 16px; }
+  .ddb-tabs { grid-column: 1 / -1; border: 0; box-shadow: none; padding: 0; }
   .ddb-panel { display: block !important; break-inside: auto; }
-  .ddb-print-title { display: block; font-weight: 700; text-transform: uppercase; color: var(--r); margin-top: 8px; }
-  .ddb-desc { display: none; }
-  .ddb-head, .ddb-ac, .ddb-dot, .coin { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ddb-print-title { display: block; font-weight: 700; font-size: 11px; text-transform: uppercase; color: #fff; background: var(--r); padding: 3px 8px; margin-top: 10px; border-radius: 3px; break-after: avoid; }
+  .ddb-ph { font-size: 10px; margin-top: 6px; }
+  .ddb-saves > div { padding: 2px 3px; }
+  .ddb-pill { min-width: 22px; padding: 0 3px; }
+  .ddb-list > div { font-size: 10.5px; margin: 2px 0; }
+  .ddb-profs p, .ddb-small { font-size: 10px; }
+  .ddb-skills { font-size: 10.5px; }
+  .ddb-skills td { padding: 1.5px 3px; }
+  .ddb-table { font-size: 10px; }
+  .ddb-table td { padding: 3px; }
+  .ddb-table tr, .ddb-feat { break-inside: avoid; }
+  .ddb-desc { font-size: 9.5px; padding: 2px 0 0; }
+  .ddb-feat { font-size: 10px; margin: 3px 0; }
+  .ddb-spellhead { grid-template-columns: repeat(3, 70px) 1fr; }
+  .ddb-head, .ddb-ac, .ddb-ac::before, .ddb-dot, .coin, .ddb-print-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .ddb-small .ddb-dot { margin: 0 4px 0 8px; }
+@media print { .toast { display: none !important; } }
