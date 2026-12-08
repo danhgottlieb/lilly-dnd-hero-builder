@@ -1,4 +1,4 @@
-// App core: state, saving, routing, home page, quiz, saved heroes, rules page.
+// App core: state, saving, routing, home page, saved heroes, rules page.
 window.APP = (function (D, E) {
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,15 +26,13 @@ window.APP = (function (D, E) {
   ];
 
   function go(where) {
-    view = where;
-    if (where === 'start') { if (!S || store.current !== S.id) newHero(); view = 'quizOrPick'; }
+    if (where === 'start') { newHero(); view = 'build'; }
+    else view = where;
     render(); window.scrollTo(0, 0); app.focus({ preventScroll: true });
   }
 
   function render() {
     if (view === 'home') return renderHome();
-    if (view === 'quizOrPick') return renderStart();
-    if (view === 'quiz') return renderQuiz();
     if (view === 'saved') return renderSaved();
     if (view === 'rules') return renderRules();
     if (view === 'build') return window.STEPS.render(app, S, step);
@@ -68,53 +66,6 @@ window.APP = (function (D, E) {
     </section>`;
   }
 
-  function renderStart() {
-    app.innerHTML = `<section class="parchment">
-      <div class="step-head"><h1>How do you want to start?</h1></div>
-      <p class="lead">Never played before? No problem! Pick one:</p>
-      <div class="cols">
-        <button class="card textcard" data-act="quiz"><h3>🔮 Help me choose!</h3><p>Answer a few fun questions and we'll suggest heroes that match you. You can still pick anything you want.</p></button>
-        <button class="card textcard" data-act="build"><h3>🗺️ I know what I want!</h3><p>Jump right in and explore every species, class, and subclass yourself.</p></button>
-      </div>
-    </section>`;
-  }
-
-  // ---- Quiz ----
-  const QUIZ = [
-    { q: 'In a big adventure, what do you most want to do?', a: [
-      ['Charge in and protect my friends', { fighter: 2, barbarian: 2, paladin: 2 }], ['Cast amazing spells', { wizard: 2, sorcerer: 2, warlock: 2 }],
-      ['Heal and help everyone', { cleric: 3, druid: 1, paladin: 1, bard: 1 }], ['Sneak around and find secrets', { rogue: 3, ranger: 1, monk: 1 }]] },
-    { q: 'Pick a superpower!', a: [
-      ['Turn into animals', { druid: 3, ranger: 1 }], ['Super speed and kung-fu moves', { monk: 3, rogue: 1 }],
-      ['Magic music that makes people dance', { bard: 3 }], ['Super strength and a giant axe', { barbarian: 3, fighter: 1 }]] },
-    { q: 'Where would you rather explore?', a: [
-      ['A deep, wild forest', { ranger: 2, druid: 2 }], ['An ancient library full of spell books', { wizard: 3 }],
-      ['A shining castle', { paladin: 2, cleric: 1, fighter: 1 }], ['A spooky tower with a mysterious voice', { warlock: 3, sorcerer: 1 }]] },
-    { q: 'Your magic comes from...', a: [
-      ['Studying really hard', { wizard: 3 }], ['I was born with it!', { sorcerer: 3 }],
-      ['A secret deal with a powerful being', { warlock: 3 }], ['I would rather use weapons than magic', { fighter: 2, barbarian: 2, rogue: 2, monk: 1 }]] },
-    { q: 'How do you want to look?', a: [
-      ['Graceful with pointy ears', { _sp: 'elf' }], ['Part dragon!', { _sp: 'dragonborn' }],
-      ['Small and clever', { _sp: 'gnome' }], ['Horns and a tail', { _sp: 'tiefling' }], ['Glowing and angelic', { _sp: 'aasimar' }],
-      ['Short, strong, and bearded (or not!)', { _sp: 'dwarf' }], ['Super tall and strong', { _sp: 'goliath' }], ['Tiny and lucky', { _sp: 'halfling' }]] }
-  ];
-  let quizAns = [];
-  function renderQuiz() {
-    const scores = {}; let sp = null;
-    quizAns.forEach((ai, qi) => { if (ai == null) return; const w = QUIZ[qi].a[ai][1]; for (const k in w) { if (k === '_sp') sp = w[k]; else scores[k] = (scores[k] || 0) + w[k]; } });
-    const done = QUIZ.every((_, i) => quizAns[i] != null);
-    const top = Object.keys(scores).sort((a, b) => scores[b] - scores[a]).slice(0, 3);
-    app.innerHTML = `<section class="parchment">
-      <div class="step-head"><h1>🔮 Help Me Choose</h1></div>
-      <p class="lead">Pick the answer that sounds most fun. There are no wrong answers!</p>
-      ${QUIZ.map((q, qi) => `<div class="quiz-q"><h3>${qi + 1}. ${esc(q.q)}</h3><div class="chips">${q.a.map((a, ai) => `<button class="chip ${quizAns[qi] === ai ? 'sel' : ''}" data-quiz="${qi}:${ai}">${esc(a[0])}</button>`).join('')}</div></div>`).join('')}
-      ${done ? `<h2 style="font-family:var(--head);color:var(--purple)">✨ Heroes that might fit you:</h2>
-        <div class="suggest">${top.map(id => { const c = E.byId(D.CLASSES, id); return `<button class="card" data-suggest="${id}"><img src="img/classes/${id}.webp" alt=""><div class="body"><h3>${c.name}</h3><p>${esc(c.blurb)}</p><span class="badge good">Pick this!</span></div></button>`; }).join('')}</div>
-        <p class="small">${sp ? 'We will also start you as a <b>' + E.byId(D.SPECIES, sp).name + '</b>. ' : ''}You can change anything later.</p>` : ''}
-    </section>`;
-    app._quizSp = sp;
-  }
-
   function renderSaved() {
     const hs = Object.values(store.heroes).sort((a, b) => (b.updated || 0) - (a.updated || 0));
     app.innerHTML = `<section class="parchment">
@@ -145,13 +96,9 @@ window.APP = (function (D, E) {
   }
 
   document.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-go],[data-act],[data-quiz],[data-suggest],[data-open],[data-del]'); if (!t) return;
+    const t = ev.target.closest('[data-go],[data-act],[data-open],[data-del]'); if (!t) return;
     if (t.dataset.go) return go(t.dataset.go);
-    if (t.dataset.act === 'new') { newHero(); quizAns = []; view = 'quizOrPick'; return render(); }
-    if (t.dataset.act === 'quiz') { quizAns = []; view = 'quiz'; return render(); }
-    if (t.dataset.act === 'build') { view = 'build'; step = 0; return render(); }
-    if (t.dataset.quiz) { const [q, a] = t.dataset.quiz.split(':').map(Number); quizAns[q] = a; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-    if (t.dataset.suggest) { S.cls = t.dataset.suggest; if (app._quizSp) S.species = app._quizSp; S.quizPicked = true; save(); view = 'build'; step = 0; render(); window.scrollTo(0, 0); return; }
+    if (t.dataset.act === 'new') { newHero(); view = 'build'; return render(); }
     if (t.dataset.open) { S = store.heroes[t.dataset.open]; store.current = S.id; step = 0; const v = E.validateAll(S); view = Object.values(v).every(a => !a.length) ? 'sheet' : 'build'; if (view === 'build') step = Math.max(0, E.STEPS.findIndex(k => v[k].length)); render(); window.scrollTo(0, 0); return; }
     if (t.dataset.del) { const h = store.heroes[t.dataset.del]; if (confirm('Delete ' + (h.name || 'this hero') + '? This cannot be undone.')) { delete store.heroes[t.dataset.del]; if (S && S.id === t.dataset.del) S = null; localStorage.setItem(KEY, JSON.stringify(store)); render(); } }
   });
