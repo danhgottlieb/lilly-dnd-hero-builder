@@ -136,6 +136,7 @@ window.SHEET = (function (D, E) {
         <button class="btn gold" data-print="1">🖨️ Print my hero</button>
         <button class="btn" data-nav="goto:0">✏️ Change something</button>
         <button class="btn ghost" data-act="new">➕ Make another hero</button>
+        <p class="small" style="width:100%;text-align:center;margin:0">🖨️ Tip: to keep a copy, pick <b>Save as PDF</b> as the printer. Your hero also stays saved on this device.</p>
       </div>
     </section>`;
   }

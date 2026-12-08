@@ -323,9 +323,15 @@ ul.items { margin: 6px 0; padding-left: 20px; font-size: 15px; }
   .ddb-combat { grid-template-columns: 1fr 1fr; }
   .ddb-combat .ddb-def { grid-column: span 2; }
 }
-@page { size: letter; margin: 0.4in; }
+@page { size: letter; margin: 0; }
 @media print {
-  .ddb { box-shadow: none; padding: 0; font-size: 10.5px; max-width: none; border-radius: 0; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  main { margin: 0 !important; padding: 0 !important; }
+  .ddb { box-shadow: none; padding: 0.45in 0.45in; font-size: 10.5px; max-width: none; border-radius: 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ddb-head, .ddb-top, .ddb-abil, .ddb-box, .ddb-col > *, .ddb-combat > *, .ddb-table tr, .ddb-feat, .ddb-spellhead, .ddb-coins { break-inside: avoid; page-break-inside: avoid; }
+  .ddb-tabs { break-before: auto; }
+  .ddb-print-title, .ddb-ph, .ddb-fsec h4, .ddb-sub { break-after: avoid; page-break-after: avoid; }
+  .ddb-panel[data-panel="spells"] { break-before: page; }
   .ddb-check { display: none; }
   .ddb-head { padding: 6px 10px; }
   .ddb-head img { width: 54px; height: 54px; }
