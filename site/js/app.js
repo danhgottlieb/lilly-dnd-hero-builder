@@ -60,7 +60,7 @@ window.APP = (function (D, E) {
         <button class="ribbon" data-act="new">⚔️ Build Your Character →</button>
         <div class="journey-steps">
           ${[['species/elf', 'Species', 'Choose your people: Elf, Dwarf, Dragonborn, and more'], ['classes/fighter', 'Class', 'Pick your role: Fighter, Wizard, Rogue...'], ['species/halfling', 'Background', 'Your story: Sailor, Sage, Guide...'], ['classes/wizard', 'Character Sheet', 'See your complete hero and print it!']]
-            .map(([img, h, p]) => `<button class="journey-step" data-act="new"><img src="img/${img}.webp" alt="" loading="lazy"><h3>${h}</h3><p>${p}</p></button>`).join('')}
+            .map(([img, h, p]) => `<div class="journey-step"><img src="img/${img}.webp" alt="" loading="lazy"><h3>${h}</h3><p>${p}</p></div>`).join('')}
         </div>
       </div>
     </section>`;
