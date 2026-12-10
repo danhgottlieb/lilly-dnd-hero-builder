@@ -132,17 +132,23 @@ window.STEPS = (function (D, E) {
   function render(app, S, step) {
     const info = window.APP.STEP_INFO; const key = info[step][0];
     const all = E.validateAll(S); const errs = all[key];
+    const ready = Object.values(all).every(errors => !errors.length);
+    const finalStep = step === info.length - 1;
+    const controls = () => `
+      <button class="btn ghost" data-nav="back" ${step === 0 ? 'disabled' : ''}>← Back</button>
+      <button class="btn gold" data-nav="auto" title="Fill in missing choices on this page">🪄 Fill this page for me</button>
+      ${ready || finalStep ? `<button class="btn" data-nav="sheet" ${ready ? '' : 'disabled'}>📄 View and Print Character Sheet →</button>` : `<button class="btn" data-nav="next" ${errs.length ? 'disabled' : ''}>Next: ${esc(info[step + 1][1])} →</button>`}`;
     app.innerHTML = `<nav class="progress no-print" aria-label="Steps">${info.map((s, i) => `<button class="${i === step ? 'cur' : ''} ${!all[s[0]].length ? 'done' : ''}" data-nav="goto:${i}" ${i === step ? 'aria-current="step"' : ''}><span class="n">${!all[s[0]].length && i !== step ? '✓' : i + 1}</span>${s[1]}</button>`).join('')}</nav>
     <section class="parchment">
       <div class="step-head"><h1>${info[step][1]}</h1><span class="spacer"></span><span class="small">Step ${step + 1} of ${info.length}: ${info[step][2]}<br>${window.APP.saveOk ? '<span title="Saved in this browser on this device. Find it later under My Heroes.">💾 Saved on this device</span>' : '<span style="color:var(--red)">⚠️ Not saving in this browser: finish and print!</span>'}</span></div>
+      ${ready ? `<div class="completion no-print"><h2>Your hero is ready! One last step: get your character sheet.</h2><p>You need this sheet to play at the party. Open it, then print it or save it as a PDF to bring along.</p><button class="btn" data-nav="sheet">📄 View and Print Character Sheet →</button></div>` : ''}
       ${(R[key] || (() => ''))(S)}
       <div class="todo ${errs.length ? '' : 'ok'}" aria-live="polite">${errs.length ? '<h3>📝 Still to do on this page</h3><ul>' + errs.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '<h3>✅ This page is done!</h3>'}</div>
+      ${finalStep && !ready ? `<div class="todo no-print"><h3>Before you get your character sheet</h3><p>Finish these steps first. Tap a step to return to it:</p>${info.filter(s => all[s[0]].length).map(s => `<button class="btn small ghost" data-nav="goto:${info.indexOf(s)}">${esc(s[1])}</button>`).join(' ')}</div>` : ''}
+      <nav class="page-nav no-print" aria-label="Page actions">${controls()}</nav>
+      <p class="small no-print">${ready ? 'Your character sheet is the finished result. Print it or save a PDF for the party.' : finalStep ? 'Your story is optional. Your name, alignment, and choices on earlier steps must be complete to get your sheet.' : 'Use Next to continue, or Fill this page for me if you need help choosing.'}</p>
     </section>
-    <div class="footer-nav no-print">
-      <button class="btn ghost" data-nav="back" ${step === 0 ? 'disabled' : ''}>← Back</button>
-      <button class="btn gold" data-nav="auto" title="Fill in anything not picked yet with good choices">🪄 Pick for me</button>
-      ${step === info.length - 1 ? `<button class="btn" data-nav="sheet" ${errs.length ? 'disabled' : ''}>🎉 See my hero!</button>` : `<button class="btn" data-nav="next" ${errs.length ? 'disabled' : ''}>Next →</button>`}
-    </div>`;
+    <nav class="footer-nav no-print" aria-label="Quick page actions">${controls()}</nav>`;
   }
 
   // ---------- events ----------

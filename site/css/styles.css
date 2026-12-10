@@ -156,8 +156,11 @@ input[type=text], textarea, select.big { width: 100%; padding: 10px 12px; border
 .todo ul { margin: 0; padding-left: 20px; }
 .todo.ok { background: #e2f4e4; border-color: var(--green); }
 .todo.ok h3 { color: var(--green); }
+.page-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.completion { padding: 18px; margin-bottom: 20px; border: 3px solid var(--green); border-radius: 12px; background: #e2f4e4; }
+.completion h2 { margin: 0 0 8px; color: var(--green); font-family: var(--head); }
 .footer-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; display: flex; justify-content: center; gap: 12px; padding: 10px;
-  background: linear-gradient(0deg, rgba(42, 10, 62, .97), rgba(58, 14, 84, .9)); border-top: 3px solid var(--gold-2); }
+  flex-wrap: wrap; padding-bottom: max(10px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(42, 10, 62, .97), rgba(58, 14, 84, .9)); border-top: 3px solid var(--gold-2); }
 
 /* Quiz */
 .quiz-q { margin: 14px 0; }
@@ -216,7 +219,9 @@ ul.items { margin: 6px 0; padding-left: 20px; font-size: 15px; }
   .topnav { gap: 2px; padding: 6px 8px; }
   .topnav button.link { font-size: 14px; padding: 6px 6px; white-space: nowrap; }
   .footer-nav { gap: 6px; padding: 8px 6px; }
-  .footer-nav .btn { font-size: 15px; padding: 9px 12px; gap: 4px; }
+  .footer-nav .btn { font-size: 14px; padding: 8px 10px; gap: 4px; }
+  .footer-nav .btn[data-nav="sheet"] { flex-basis: 100%; }
+  .page-nav .btn { flex: 1 1 100%; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card h3 { font-size: 17px; }
   .card p { font-size: 14px; }

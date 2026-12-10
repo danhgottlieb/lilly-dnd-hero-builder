@@ -73,7 +73,7 @@ window.APP = (function (D, E) {
       <p class="small muted">💾 Heroes save automatically in this browser on this device only. Each person sees just their own heroes. Clearing browser data or using private/incognito mode erases them, so print your finished sheet!</p>
       ${hs.length ? `<div class="saved-list">${hs.map(h => { const p = E.parts(h); const ok = Object.values(E.validateAll(h)).every(a => !a.length);
         return `<div class="saved-item"><img src="img/${p.cls ? 'classes/' + p.cls.id : 'species/human'}.webp" alt=""><div class="grow"><b>${esc(h.name || 'Unnamed hero')}</b><br><span class="small">${[p.sp && p.sp.name, p.cls && p.cls.name, p.sub && p.sub.name].filter(Boolean).join(' · ') || 'Just started'}</span> ${ok ? '<span class="badge good">Ready to play</span>' : '<span class="badge warn">Not finished</span>'}</div>
-        <button class="btn small" data-open="${h.id}">Open</button><button class="btn small ghost" data-del="${h.id}" aria-label="Delete ${esc(h.name || 'hero')}">🗑️</button></div>`; }).join('')}</div>` : '<p>No heroes yet. Create your first one!</p>'}
+        <button class="btn small" data-open="${h.id}">${ok ? 'View Character Sheet' : 'Keep Building'}</button><button class="btn small ghost" data-del="${h.id}" aria-label="Delete ${esc(h.name || 'hero')}">🗑️</button></div>`; }).join('')}</div>` : '<p>No heroes yet. Create your first one!</p>'}
     </section>`;
   }
 
